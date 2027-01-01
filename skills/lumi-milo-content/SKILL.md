@@ -14,9 +14,27 @@ Use for the user's Lumi & Milo channel: account setup, daily stories, video prom
 - Setting: Finland snow, pine forest, frozen lake, warm wooden cabin, soft dusk or northern lights.
 - Style: high-quality 3D animated family film, emotional, clean, no text in video, no watermark, vertical 9:16.
 
+## Visual quality rules for every video
+
+Rule: every video must follow this render-quality checklist in the generation prompt and final check.
+
+1. HDRI sky lighting: real sky light wraps the whole scene.
+2. Water shader: waves and depth, never flat blue paint.
+3. Planar reflections: water and ice mirror the cabin, trees and sky.
+4. Real textures: stone, wood, bark, leaves, snow and fur detail, not flat color.
+5. Normal-map detail: small bumps catch the light on wood, stone, ice and fabric.
+6. Soft shadows: clear light direction, nothing floats.
+7. Ambient occlusion: corners and contact points darken naturally for depth.
+8. Particles: falling snow, breath vapor, splashes or sparks where the story needs them.
+9. Environment reflections: glass, ice and wet surfaces reflect the sky.
+10. Volumetric light: visible light rays through trees, cabin windows or aurora glow.
+11. Path-traced global illumination: light bounces naturally around snow, cabin and characters.
+12. Cinematic color grade: final film look, warm cabin light against blue snow, clean skin/fur tones.
+
 ## Story rules
 
-- 25-35 seconds, no dialogue, music and natural sounds only, simple English caption.
+- At least 30 seconds, target 35-45 seconds, no dialogue, music and natural sounds only, simple English caption. Do not deliver a video shorter than 30 seconds.
+- One continuous story scene, not many tiny clips stitched together. Keep the same place, light and camera feeling from hook to ending; use at most 2-3 smooth shots if needed.
 - Hook in first 2 seconds: danger, loss, cold, waiting, or a kind act.
 - One clear emotion per video: rescue, sharing food, waiting at the door, protecting from cold, finding home, saying goodbye, reunion.
 - Original story every time. Do not copy a viral video scene by scene.

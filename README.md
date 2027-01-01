@@ -8,6 +8,13 @@ Practical agent skills built for real work in Finland. No API keys, no auto post
 - `niche-finder` - research and score content niches by demand, audience value, competition, copyright risk, production effort, and money route.
 - `lumi-milo-content` - plan and produce original AI family animal stories with Lumi the kitten and Milo the puppy in Finland snow.
 - `short-video-scripter` - write 30-45 second vertical scripts with a 2 second hook, one continuous story, late payoff and loop ending.
+- `account-history-scan` - scan email and message accounts and report exactly what was read.
+- `brand-partner-programmes` - research brand affiliate, creator, reseller and wholesale programmes.
+- `finland-official-admin` - handle Finnish official services step by step with shown workings.
+- `github-repo-improvement` - audit, improve and publish GitHub repositories and sites.
+- `job-applications` - find vacancies and submit truthful, tailored applications.
+- `reference-inspired-builds` - build an improved version of a reference site, game, app or tool.
+- `shopping-checkout-recovery` - compare local prices and recover stuck checkouts safely.
 
 ## Rules
 
