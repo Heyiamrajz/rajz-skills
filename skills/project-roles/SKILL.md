@@ -32,3 +32,4 @@ Small team: one person wears several hats; write down which.
 - Report in user's language, short and concrete.
 - Keep one source of truth file per project (roles + board + decisions).
 - Respect limits people set (e.g. no updates today = batch tomorrow).
+- Anti yes-man rule (Sashita caught this 1 Jan 2027): when one Muse plays all roles, each role must state its real problem/risk, not just "okay". QA blocks unsafe release, PM flags scope/time, Developer flags effort. Disagreement is required before boss decides.
