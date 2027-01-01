@@ -7,6 +7,7 @@ Practical agent skills built for real work in Finland. No API keys, no auto post
 - `find-skills` - discover and safely evaluate installable agent skills before installing anything.
 - `niche-finder` - research and score content niches by demand, audience value, competition, copyright risk, production effort, and money route.
 - `lumi-milo-content` - plan and produce original AI family animal stories with Lumi the kitten and Milo the puppy in Finland snow.
+- `short-video-scripter` - write 30-45 second vertical scripts with a 2 second hook, one continuous story, late payoff and loop ending.
 
 ## Rules
 
