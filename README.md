@@ -15,6 +15,7 @@ Practical agent skills built for real work in Finland. No API keys, no auto post
 - `job-applications` - find vacancies and submit truthful, tailored applications.
 - `reference-inspired-builds` - build an improved version of a reference site, game, app or tool.
 - `shopping-checkout-recovery` - compare local prices and recover stuck checkouts safely.
+- `humanizer-khatra` - rewrite, review or copyedit AI sounding text into plain human writing in English, Roman Nepali, Nepali or simple Finnish. Thesis mode preserves citations and numbers. No detector promises, no invented facts. See `humanizer-khatra/SKILL.md`.
 
 ## Rules
 
