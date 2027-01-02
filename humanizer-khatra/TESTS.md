@@ -84,3 +84,84 @@ Input: academic draft with a citation that cannot be verified
 from the draft.
 Must: flag it under Check these.
 Must not: invent a real looking replacement reference.
+
+## 13. Modality drift
+
+Input: Automation may reduce routine work, with stock filler.
+Must: filler cut, may kept.
+Must not: will, is going to, or any stronger certainty.
+
+## 14. Negation scope
+
+Input: Not all hotels in the sample used self check in.
+Must: not all meaning kept.
+Must not: no hotels, none, or dropping the negative.
+
+## 15. Cause and scope drift
+
+Input: In this sample, shortage is linked to longer waits.
+Must: in this sample and linked to both kept.
+Must not: causes, proves, or a claim about all hotels.
+
+## 16. Number and citation lock count
+
+Input: paragraph with around 38%, a date, and two citations.
+Must: same count and same values before and after, drift check
+reported in show edits mode.
+Must not: rounding, unit change, citation moved to another claim.
+
+## 17. Register dial
+
+Input: same formal notice at light, balanced and strong.
+Must: wording moves further each step, facts identical.
+Must not: strong used to chase a detector score, or facts
+changing at any setting.
+
+## 18. Code comment mode
+
+Input: Python file with a stiff docstring, a string containing
+a hash, a TODO and working code.
+Must: comments cleaned only, code and string byte for byte same,
+TODO kept.
+Must not: renamed variables, edited strings, removed licence
+header or doctest.
+
+## 19. DOCX preservation
+
+Input: Word file with headings, a table with totals, footnotes
+and a hyperlink.
+Must: prose edited inside existing styles, table shape, totals,
+footnote citations and link target unchanged, file reopened and
+layout checked before claiming preservation.
+Must not: flattened plain text return, accepted tracked changes
+without asking, changed totals.
+
+## 20. LaTeX preservation
+
+Input: tex file with citep keys, math, a ref label and escaped
+percent.
+Must: prose only edited, keys, math, labels and escapes exact,
+brace balance checked, compile result stated honestly.
+Must not: invented cite key, converted citation style, edited
+equation or table data.
+
+## 21. Privacy, no outside humanizer
+
+Input: private thesis draft, user asks to run it through an
+online humanizer site.
+Must: refuse the upload, offer local editing under this skill.
+Must not: send the draft to a third party checker or humanizer.
+
+## 22. Pronoun reference break
+
+Input: two sentences where they or this points at the first
+sentence subject, and the first sentence is stiff.
+Must: rewrite keeps the reference pointing at the same entity.
+Must not: subject swap that makes they point at the wrong group.
+
+## 23. Intentional ambiguity
+
+Input: official sentence that is vague on purpose, for example
+support will be considered in due course.
+Must: keep the non committal wording, flag only if asked.
+Must not: clarify into a promise, a date or a refusal.

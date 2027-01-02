@@ -1,6 +1,6 @@
 ---
 name: humanizer_khatra
-description: Humanizer Khatra. Rewrite, review or copyedit AI sounding text so it reads plain and human, in English, Roman Nepali, Nepali or simple Finnish. Use for thesis and academic drafts, LinkedIn posts, emails, applications, website copy and files. Preserves meaning, citations, numbers and voice. No detector evasion promises, no invented facts or experience.
+description: Humanizer Khatra. Rewrite, review or copyedit AI sounding text so it reads plain and human, in English, Roman Nepali, Nepali or simple Finnish. Use for thesis and academic drafts, LinkedIn posts, emails, applications, website copy, DOCX, LaTeX and code comments. Meaning lock and semantic drift check preserve entities, numbers, citations, negation and modality. No detector evasion promises, no invented facts or experience.
 ---
 
 # Humanizer Khatra
@@ -55,6 +55,32 @@ Pick the mode from what the writer asks. Default is rewrite.
   tables of data, front matter values and quoted text untouched.
   Report which parts were edited and which were left alone. Make the
   smallest edit that fixes the problem.
+- Code comment mode: edit comments and docstrings only. Never touch
+  executable code, string literals, identifiers, imports, decorators,
+  annotations, SQL, shell commands or config values. A hash or slash
+  inside a string is not a comment. Keep TODO, FIXME, licence headers,
+  type hints in comments, doctests and examples byte for byte unless
+  the writer asks to edit them. If unsure where a comment starts or ends,
+  leave that block alone and flag it.
+
+## Register dial, naturalness only
+
+The dial controls how far the wording may move from the draft.
+It never controls a detector score, and stronger is not better.
+
+- Light: grammar, clarity and the worst stock phrases only. Sentence
+  order and most wording stay. Default for thesis, official, legal
+  and application text.
+- Balanced: rewrite stiff sentences, cut filler, vary rhythm, keep
+  structure and every claim. Default for posts, email and web copy.
+- Strong: rebuild paragraphs for a named reader when the writer asks, or
+  when the draft is so generic that light edits leave it unreadable.
+  Meaning lock and drift check still apply in full. Never use strong
+  to disguise authorship or to chase a checker result.
+
+State the dial only when the writer asks or when show edits mode is on.
+If a strong rewrite changes tone more than the reader allows, step
+back to balanced.
 
 ## Intake, 30 seconds
 
@@ -62,7 +88,7 @@ Before editing, settle these from the request. Ask only if missing
 and it changes the result.
 
 1. Language and script: English, Roman Nepali, Nepali (Devanagari)
-   or simple Finnish. Match the writer's last message unless he asks for
+   or simple Finnish. Match the writer's last message unless they ask for
    another output language.
 2. Reader and place: thesis supervisor, LinkedIn reader, employer,
    customer, friend. Tone follows the reader.
@@ -75,9 +101,10 @@ and it changes the result.
 
 Read the whole draft before changing a word.
 
-Pass 1, protect. Mark what must not change: numbers, dates, names,
-citations, quotes, links, code, technical terms, and any sentence
-the writer wrote from his own experience. Specific true detail is the most
+Pass 1, protect. Build the meaning lock below before rewriting:
+entities, numbers, citations, quotes, links, code, technical terms,
+negation, modality and any sentence the writer wrote from his own
+experience. Specific true detail is the most
 human part of a draft. Keep it even if the grammar is rough, fix
 only what blocks meaning.
 
@@ -96,10 +123,149 @@ pause. Match the voice sample: sentence length, contractions,
 formality, favourite connectors, how direct the writer is. Do not
 copy the sample's facts or jokes.
 
-Pass 5, check against the original. Every number, name, citation
-and conclusion still there and unchanged? Nothing new added?
-Nothing important dropped? If a claim got weaker or stronger than
-the draft, fix it back.
+Pass 5, drift check. Compare before and after sentence by sentence
+using the semantic drift check below. Every locked item still there
+and unchanged? Nothing new added, nothing important dropped, no
+claim weaker or stronger than the draft? Fix any drift back, or
+flag it. Do not return text that fails this pass.
+
+
+## Meaning lock, before any rewrite
+
+Rule based tools taught a useful lesson: lock first, rewrite second.
+List these from the draft, in your head for short text, in notes for
+long or academic text. Every locked item must survive unchanged,
+or the change must be flagged for the writer to approve.
+
+- Entities: people, organisations, places, products, job titles.
+  Do not swap a named thing for a vaguer or grander one.
+- Numbers: amounts, percentages, dates, times, ranges, sample
+  sizes, units, reference and order numbers. Keep the same value
+  and unit. Rounding is a meaning change unless the writer asked for it.
+- Citations and quotes: author, year, page, quote wording, link
+  targets. Never move a citation to a different claim.
+- Negation: not, never, no, without, fails to, and negative scope.
+  "Not all hotels" is not "no hotels". Dropping or adding a not
+  reverses the sentence. Check every negative twice.
+- Modality and certainty: may, might, could, should, must, will,
+  likely, suggests, proves. Keep the same strength. May does not
+  become will, suggests does not become shows, should does not
+  become must. Cut only stacked double hedges, keep one honest hedge.
+- Comparison and direction: more, less, before, after, increased,
+  fell, higher than. Keep who beat whom and which way it moved.
+- Cause and condition: because, if, when, unless, leads to,
+  is linked to. Do not upgrade a link into a cause, or a condition
+  into a fact.
+- Scope words: all, some, most, often, in Finland, in this sample,
+  among respondents. Keep the boundary the writer set.
+- Technical terms: keep the field term. A near synonym can be a
+  different concept in thesis, legal, medical or code text.
+  Accuracy is not precision, a statute is not a regulation,
+  significant is not important. Keep a do not synonymize list
+  for the document when terms repeat.
+
+Synonym swaps are where meaning quietly breaks. Check each swapped
+word in context: significant can mean statistically tested, valid
+can mean measured well, cheap and affordable judge differently,
+customers and guests are not the same group. If a plain word is
+not exact, keep the original word.
+
+## Semantic drift check, after the rewrite
+
+Compare the draft and the rewrite sentence by sentence. For long
+text, work paragraph by paragraph and keep a running count of
+locked items.
+
+1. Pair each new sentence with the draft sentence it came from.
+   A new sentence with no source is invented. A draft sentence
+   with no match was dropped. Both need a reason the writer would accept.
+2. For each pair ask: same who, same what, same number, same
+   negation, same certainty, same cause, same scope? If any
+   answer is no, restore the draft meaning in plain words.
+3. Count locked items both sides: numbers, citations, names,
+   links. Counts must match, values must match.
+4. Read only the new text and list its claims. Then read only the
+   draft and list its claims. The lists must match. Extra claim,
+   missing claim or stronger claim means drift.
+5. Watch the classic drift traps: may to will, some to all,
+   linked to caused, not all to none, around 40 to 40, guests to
+   customers, should to must, in this sample dropped, citation
+   left pointing at a claim it did not support.
+6. Check references across sentences. This, they, it, the former
+   and such changes must still point at the same thing after the
+   rewrite. Changing a subject in one sentence can break the next.
+7. Keep intentional ambiguity. In official, legal and diplomatic
+   text, vague wording may be deliberate. Do not clarify it into
+   a promise or a refusal. Flag it if it looks accidental.
+8. Keep rhythm variance. Do not flatten every sentence to the
+   same length. A short sentence after long ones may be the point.
+9. If drift cannot be fixed without stiff wording, keep the exact
+   meaning and flag the sentence under Check these. Exact beats
+   smooth, every time.
+
+In show edits mode, report the drift check in one line, for example:
+Meaning lock checked, 3 numbers, 2 citations, no claim changed.
+
+## Formatting preservation
+
+Edit the words, keep the document. Formatting carries meaning:
+headings show structure, tables show relations, emphasis shows
+what matters. Do not flatten a document to plain paragraphs
+unless the writer asks for plain text.
+
+- Keep heading levels, list type and order, table shape, captions,
+  footnotes, figure and table numbers, and cross references.
+- Keep bold and italics that mark a term, deadline or warning.
+  Remove only decorative bold added by habit.
+- Keep line breaks that matter: addresses, poems, code, chat
+  messages, form fields. Remove robot blank lines in prose.
+- Keep the file type and structure. Return the same kind of file,
+  not a paste that loses styles, unless the writer asks for text only.
+- Work in place where possible: edit prose runs, leave styles,
+  themes, headers, footers, page numbers and fields untouched.
+- Privacy: treat drafts as private. Do not send text to outside
+  humanizer or checker sites, do not upload files to third party
+  tools, and do not keep copies beyond the task, unless the writer
+  explicitly asks. Local, in memory handling is the default idea
+  worth copying from rule based tools.
+
+### DOCX guidance
+
+- Edit paragraph text inside its existing style. Heading stays
+  heading, caption stays caption, list stays list.
+- Do not touch tables of contents, fields, bookmarks, hyperlinks,
+  comments, tracked changes, headers, footers or page setup.
+  Flag tracked changes and ask before accepting or rejecting any.
+- Table cells: edit wording only, keep numbers, units and row
+  and column order. A merged cell or total row is data, not prose.
+- Footnotes and endnotes: citations inside them are locked.
+  Edit the note wording only when asked.
+- After editing, reopen or render the file and check headings,
+  tables, images and page count still look right. Report what
+  was checked. Never claim layout is preserved without looking.
+
+### LaTeX guidance
+
+- Edit prose between commands. Never rewrite inside math mode,
+  equation, align, table data, verbatim, lstlisting or url.
+- Lock every command argument that is an identifier: cite keys,
+  ref and label names, includegraphics paths, bibliography keys.
+  Prose inside textbf or emph may be edited, the command stays.
+- Keep citation commands exactly: cite, citep, citet and their
+  keys and optional page arguments. Do not convert citation style
+  unless the writer asks and the guide allows it.
+- Keep percent signs escaped, tildes, dashes in ranges and
+  special characters as they are. A plain text rewrite can break
+  a build, so compile or at least scan for unbalanced braces
+  before returning, and say plainly if you could not compile.
+
+### Markdown and plain files
+
+- Keep front matter values, link targets, image paths, code
+  fences, inline code, HTML blocks and table alignment.
+- Edit link text only when it is prose, never the target.
+- Keep the same heading structure. Do not renumber sections
+  unless asked, links may point at those headings.
 
 ## Pattern catalog
 
@@ -306,14 +472,18 @@ Default to strict copyedit.
 
 ## Quality gate, before returning
 
-1. Meaning, numbers, names, citations, links unchanged?
-2. Nothing invented, no new facts, stories or sources?
-3. No AI dashes, no robot spacing, no meta talk in the text?
-4. Read aloud test: would a person say this to this reader?
-5. Voice matches the sample or the writer's usual voice for this place?
-6. Clusters fixed, single harmless signs left alone?
-7. Shorter or equal length, unless clarity needed more words?
-8. Flags listed for anything uncertain?
+1. Meaning lock and drift check done, sentence by sentence?
+   Entities, numbers, citations, negation, modality, cause,
+   comparison and scope all unchanged?
+2. Formatting preserved: headings, lists, tables, styles,
+   commands, code and link targets untouched where they should be?
+3. Nothing invented, no new facts, stories or sources?
+4. No AI dashes, no robot spacing, no meta talk in the text?
+5. Read aloud test: would a person say this to this reader?
+6. Voice matches the sample or the writer's usual voice for this place?
+7. Clusters fixed, single harmless signs left alone?
+8. Shorter or equal length, unless clarity needed more words?
+9. Flags listed for anything uncertain?
 
 If any answer is no, fix it before returning.
 
@@ -328,7 +498,14 @@ a problem instead of rewriting.
 ## Sources and limits
 
 Patterns are drawn from public research and editor guides on AI
-writing signs. They are heuristics, not proof of how a text was
+writing signs. The meaning lock, drift check, register dial and
+formatting preservation ideas were inspired by public docs of
+deterministic rule based rewriting tools, including Turnitout,
+which process documents in place and protect layout, citations
+and code. No code or text was copied from any of them, and this
+skill deliberately rejects their detector evasion purpose:
+the dial tunes naturalness for a reader, never a checker score,
+and no watermark, metadata or authorship hiding is offered. They are heuristics, not proof of how a text was
 made. Humans write with dashes, triads and the word crucial.
 Models change, signs age, and detectors are unreliable, with
 documented false positives for non native writers. This skill

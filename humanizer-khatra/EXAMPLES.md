@@ -89,3 +89,81 @@ Answer: This already sounds human. No change needed.
 
 Why: specific, plain, uneven in a natural way. Rewriting would
 only add polish nobody asked for.
+
+## Meaning drift, failure cases to catch
+
+These show rewrites that sound smoother but change the claim.
+The drift check must reject every After version here.
+
+Modality strengthened:
+Before: Automation may reduce routine check in work by 2035.
+Bad after: Automation will reduce routine check in work by 2035.
+Fix: keep may. Certainty is part of the meaning.
+
+Negation scope flipped:
+Before: Not all hotels in the sample used self check in.
+Bad after: No hotels in the sample used self check in.
+Fix: keep not all, or say some hotels did not use it.
+
+Cause invented:
+Before: Staff shortage is linked to longer waiting times.
+Bad after: Staff shortage causes longer waiting times.
+Fix: keep linked to unless the source proves cause.
+
+Scope dropped:
+Before: In this sample, most respondents preferred human service.
+Bad after: Most people prefer human service.
+Fix: keep in this sample and respondents.
+
+Number rounded:
+Before: Around 38% of routine tasks could be automated.
+Bad after: 40% of routine tasks can be automated.
+Fix: keep around 38% and could. Both value and certainty locked.
+
+Entity swapped:
+Before: Guests rated the breakfast highly.
+Bad after: Customers rated the breakfast highly.
+Fix: guests and customers are different groups. Keep guests.
+
+Good version of the same kind of sentence:
+Before: In today's fast paced landscape, it is crucial to note
+that automation may potentially reshape some routine tasks.
+After: Automation may change some routine tasks.
+Why: filler cut, may and some kept, no claim strengthened.
+
+## Register dial, same draft three ways
+
+Draft: We are pleased to inform you that the meeting scheduled
+for Tuesday has been moved to Thursday due to scheduling changes.
+Light: The meeting scheduled for Tuesday has been moved to
+Thursday due to scheduling changes.
+Balanced: Tuesday's meeting moves to Thursday. The schedule changed.
+Strong, for a friend: Meeting is Thursday now, not Tuesday.
+Why: wording moves further at each step, fact and day names never
+move. Strong is for the reader, not for a checker.
+
+## Code comments only
+
+Before:
+    # This function leverages a robust approach to delve into
+    # the data and unlock valuable insights for the user
+    def count_rows(path):  # path like "a#b.csv" stays untouched
+        return sum(1 for _ in open(path))
+
+After:
+    # Count the rows in the file at path
+    def count_rows(path):  # path like "a#b.csv" stays untouched
+        return sum(1 for _ in open(path))
+
+Why: comment cleaned, code, string and inline comment untouched.
+A hash inside a string is not a comment.
+
+## LaTeX prose, commands locked
+
+Before: It is crucial to delve into the finding that 38\% of
+tasks may change \citep{smith2024}, see Figure~\ref{fig:tasks}.
+After: 38\% of tasks may change \citep{smith2024}.
+See Figure~\ref{fig:tasks}.
+Why: cite key, percent escape, ref label, number and may all
+locked. Only the prose around the commands moved. Never convert
+citep to citet or invent a key to make a sentence flow.
